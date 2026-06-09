@@ -1,0 +1,32 @@
+Returns the center of mass for a polygon.\\
+Time: $O(n)$
+\begin{minted}[breaklines = true,
+    breakanywhere = true,
+    frame=lines,    
+    fontfamily=tt,
+    linenos=false,
+    numberblanklines=true,
+    numbersep=2pt,
+    gobble=0,
+    framerule=1pt,
+    framesep=1mm,
+    funcnamehighlighting=true,
+    tabsize=1,
+    obeytabs=false,
+    mathescape=false
+    samepage=false, %with this setting you can force the list to appear on the same page
+    showspaces=false,
+    showtabs =false,
+    texcl=false]{C++}
+#include "Point.h"
+
+typedef Point<double> P;
+P polygonCenter(const vector<P>& v) {
+  P res(0, 0); double A = 0;
+  for (int i = 0, j = sz(v) - 1; i < sz(v); j = i++) {
+    res = res + (v[i] + v[j]) * v[j].cross(v[i]);
+    A += v[j].cross(v[i]);
+  }
+  return res / A / 3;
+}
+\end{minted}
