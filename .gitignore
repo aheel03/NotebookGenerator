@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.zip
+.DS_Store
+template/notebook.log
+template/notebook.tex
+template/notebook-files.txt
+template/_notebook_sources/

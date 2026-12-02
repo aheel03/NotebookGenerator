@@ -6,7 +6,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{framed}
 \usepackage{makeidx}
-\usepackage{enumitem}
+\usepackage[inline]{enumitem}
 \usepackage{titlesec}
 \usepackage[scaled=.78]{DejaVuSansMono}
 \usepackage[utf8]{inputenc}
@@ -45,8 +45,68 @@
     funcnamehighlighting=true,
     tabsize=1,
     obeytabs=false,
-    mathescape=false
+    mathescape=false,
     samepage=false, %with this setting you can force the list to appear on the same page
+    showspaces=false,
+    showtabs =false,
+    texcl=false,
+    breaklines = true,
+    breakanywhere = true,
+}
+\newmintedfile[java]{Java}{
+	 frame=lines,
+    fontfamily=tt,
+    linenos=false,
+    numberblanklines=true,
+    numbersep=2pt,
+    gobble=0,
+    framerule=1pt,
+    framesep=1mm,
+    funcnamehighlighting=true,
+    tabsize=1,
+    obeytabs=false,
+    mathescape=false,
+    samepage=false,
+    showspaces=false,
+    showtabs =false,
+    texcl=false,
+    breaklines = true,
+    breakanywhere = true,
+}
+\newmintedfile[py]{Python}{
+	 frame=lines,
+    fontfamily=tt,
+    linenos=false,
+    numberblanklines=true,
+    numbersep=2pt,
+    gobble=0,
+    framerule=1pt,
+    framesep=1mm,
+    funcnamehighlighting=true,
+    tabsize=1,
+    obeytabs=false,
+    mathescape=false,
+    samepage=false,
+    showspaces=false,
+    showtabs =false,
+    texcl=false,
+    breaklines = true,
+    breakanywhere = true,
+}
+\newmintedfile[bash]{Bash}{
+	 frame=lines,
+    fontfamily=tt,
+    linenos=false,
+    numberblanklines=true,
+    numbersep=2pt,
+    gobble=0,
+    framerule=1pt,
+    framesep=1mm,
+    funcnamehighlighting=true,
+    tabsize=1,
+    obeytabs=false,
+    mathescape=false,
+    samepage=false,
     showspaces=false,
     showtabs =false,
     texcl=false,
@@ -62,11 +122,11 @@
 \renewcommand{\footrulewidth}{1pt}
 \renewcommand{\theFancyVerbLine}{\sffamily \textcolor[rgb]{0.15,0.15,0.15}{\small \arabic{FancyVerbLine}}}
 \rhead{\thepage}
-\lhead{\textcolor{MidnightBlue}{\textit{\textbf{DU\_Poisoned\_Reverse, University of Dhaka}}}}
+\lhead{\textcolor{MidnightBlue}{\textit{\textbf{DU\_Horcrux, University of Dhaka}}}}
 \setlength\headheight{16pt} 
 
 % \rhead{\textcolor{MidnightBlue}{\textit{\textbf{DU\_Resurgence}}}}
- \chead{ \textcolor{MidnightBlue}{\textbf{Anindya42001}} | \textcolor{MidnightBlue}{\textbf{\_D-one\_}} | \textcolor{MidnightBlue}{\textbf{Aurn0b}} }  
+ \chead{ \textcolor{MidnightBlue}{\textbf{OHIN2005}} | \textcolor{MidnightBlue}{\textbf{Tamzid\_Tariq}} | \textcolor{MidnightBlue}{\textbf{Aurn0b}} }  
 \headsep = 0pt
 \textheight = 7.75in
 \footskip = 16pt
@@ -84,8 +144,11 @@
 
 \begin{document}
 \begin{multicols}{2}
+\begingroup
+\let\oldcontentsline\contentsline
+\renewcommand{\contentsline}[4]{\oldcontentsline{#1}{#2}{\number\numexpr#3+1\relax}{#4}}
 \tableofcontents
+\endgroup
 \end{multicols}
-\newpage
 \begin{multicols}{3}
 %\noindent\makebox[\linewidth]{\rule{\paperwidth}{0.4pt}}
