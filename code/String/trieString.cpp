@@ -9,7 +9,6 @@ erase("apple"): Removes ONE instance. Cleanly deletes unused nodes.
 CAUTION:
 id(char c) assumes 'a'-'z'. Inputting 'A' or '1' will SEGFAULT.
 Memory: Each node uses 26 * 8 bytes (pointers). Space grows fast.
-
 struct Trie{
 static const ll SIG = 26;
 struct Node{

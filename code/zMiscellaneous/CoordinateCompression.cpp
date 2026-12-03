@@ -1,16 +1,12 @@
 //2-line version:
 sort(vals.begin(), vals.end());
 vals.erase(unique(vals.begin(), vals.end()), vals.end());
-
-
 //faisal:
 sort(v.begin(), v.end());
     v.erase(unique(v.begin(), v.end()), v.end());
     auto compress = [&](ll val) -> ll {
         return lower_bound(v.begin(), v.end(), val) - v.begin();
     };
-
-
 // kivabe kaj koray
 struct Compression{
     vector<ll> vals;

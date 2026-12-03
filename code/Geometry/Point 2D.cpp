@@ -1,8 +1,73 @@
+#include<bits/stdc++.h>
+#include<ext/pb_ds/assoc_container.hpp>
+#include<ext/pb_ds/tree_policy.hpp>
+using namespace std;
+using namespace __gnu_pbds;
+typedef long long int              ll;
+typedef vector<long long int>      vll;
+typedef pair<long long int,long long int>  pll;
+typedef long double                lld;
+typedef double db;
+typedef tree<int, null_type, less_equal<int>, 
+    rb_tree_tag, tree_order_statistics_node_update> pbds;
+#define loop(i,k,n)                for(ll i=k;i<n;i++)
+#define looprev(i,n,k)             for(ll i=n-1;i>=k;i--)
+#define ft                         first 
+#define sc                         second
+#define pb                         push_back
+#define sz(x)                      ((int)(x).size())
+#define yes                        cout<<"Yes"<<endl
+#define no                         cout<<"No"<<endl
+#define Yes                        cout<<"YES"<<endl
+#define No                         cout<<"NO"<<endl
+#define Alice                      cout<<"Alice"<<endl
+#define Bob                        cout<<"Bob"<<endl
+#define newl                       cout<<"\n"
+#define clean                      fflush(stdout)
+#define all(x)                     (x).begin(),(x).end()
+#define rall(x)                    (x).rbegin(),(x).rend()
+#define inparr(arr,n)              ll arr[n]; loop(i,0,n) cin>>arr[i]
+#define inpvec(v,n)                vector<ll> v(n); for(auto &i:v) cin>>i
+#define CEIL(x,y)                  (((x)+(y)-1)/(y))
+#define ase(st,val)                (st.find(val)!=st.end())
+#define set_bits                   __builtin_popcountll
+#define MOD1                       1000000007
+#define MOD2                       998244353
+#define INF                        1e18
+template<class T>void _print(T t){cerr<<t;}
+template<class T,class V>void _print(pair<T,V>p){cerr<<"{";_print(p.ft);cerr<<",";_print(p.sc);cerr<<"}";}
+template<class T>void _print(const vector<T>&v){cerr<<"[ ";for(T i:v){_print(i);cerr<<" ";}cerr<<"]";}
+template<class T>void _print(const set<T>&v){cerr<<"[ ";for(T i:v){_print(i);cerr<<" ";}cerr << "]";}
+template<class T>void _print(const multiset<T>&v){cerr<<"[ ";for(T i:v){_print(i);cerr<<" ";}cerr<<"]";}
+template<class T,class V>void _print(const map<T,V>&v){cerr<<"[ ";for(auto i:v){_print(i);cerr<<" ";}cerr<<"]";}
+void _debug_out(string s) { cerr << endl; }
+template <typename T, typename... Args>
+void _debug_out(string s, T x, Args... args) {
+    while (!s.empty() && s[0] == ' ') s.erase(0, 1);
+    for (int i = 0, b = 0; i < (int)s.size(); i++) {
+        if (s[i] == '(' || s[i] == '{' || s[i] == '[') b++;
+        else if (s[i] == ')' || s[i] == '}' || s[i] == ']') b--;
+        else if (s[i] == ',' && b == 0) {
+            cerr << s.substr(0, i) << " ";_print(x);
+            if (sizeof...(args)) cerr << " ";
+            _debug_out(s.substr(i + 1), args...);return;}}
+    cerr << s << " ";_print(x);
+    if (sizeof...(args)) cerr << " ";_debug_out("", args...);}
+#ifndef ONLINE_JUDGE
+#define debug(...) _debug_out(#__VA_ARGS__, __VA_ARGS__)
+#else
+#define debug(...)
+#endif
+void printd(double val,int prec){
+    cout<<fixed<<setprecision(prec)<<val<<endl;}
+const ll N=20;
+const double EPS = 1e-9;
+const ll MOD=MOD2;
 #define x real()
 #define y imag()
 const double PI = acos(-1);
-const double eps=1e-9;
-typedef double T;
+const double eps=1e-8;
+typedef long long T;
 typedef complex<T> pt;
 T sign(double x_){return (x_>eps)-(x_<-eps);}
 T dot(pt a,pt b) {return (conj(a)*b).x;}
@@ -10,9 +75,10 @@ T cross(pt a,pt b) {return (conj(a)*b).y;}
 T NORM(pt a) {return dot(a,a);}
 double NORM2(pt a) {return sqrt(dot(a,a));} 
 T dist_sq(pt a,pt b) {return norm(a-b);}
-double dist(pt a,pt b) {return abs(a-b);}
+double dist(pt a,pt b) {return abs(complex<double>(a.x,a.y)-complex<double>(b.x,b.y));}
 double angle_of_elev(pt a,pt b) {return arg(b-a);}
 double slope(pt a,pt b) {return tan(arg(b-a));}
+double arg(pt p,pt q) {return atan2(cross(p, q), dot(p, q));}
 // for polar to cartesian : polar(r,theta)
 // for cartesian to polar : pt(abs(p), arg(p))
 T cross3(pt a,pt b,pt c) {return cross(b-a,c-a);}
@@ -35,7 +101,8 @@ double areaPolygon(vector<pt>&p){
     for(int i=0,n=p.size();i<n;i++){
         area+=cross(p[i],p[(i+1)%n]);}
     return abs(area)/2.0;}
-bool inPolygon(vector<pt> p, pt a, bool strict = true){
+//Cutting ray test
+bool inPolygon(vector<pt> &p, pt &a, bool strict = true){
     auto above=[](pt aa, pt p){return p.y>=aa.y;};
     auto crossesRay=[&](pt a, pt p, pt q) {
         return (above(a,q) - above(a,p)) * orient(a,p,q) > 0;
@@ -98,10 +165,17 @@ struct line {
     double sqDist(pt p) const {return (double)side(p) * side(p) / NORM(v);}
     line perp_through(pt p) const {return {p, p + perp(v)};}
     bool cmpProj(pt p, pt q) const {return dot(v, p) < dot(v, q);}
+    //use line::intersection()
     static bool intersection(line l1, line l2, pt &out) {
         T d = cross(l1.v, l2.v);
         if (fabs(d) <= eps) return false;
         out = (l2.v * l1.c - l1.v * l2.c) / d;
+        return true;}
+    static bool intersection(line l1, line l2, pt &out,ll &dd) {
+        ll d = cross(l1.v, l2.v);
+        if (abs(d) == 0) return false;
+        out = l2.v * l1.c - l1.v * l2.c;
+        dd=d;
         return true;}
     void shiftLeft(double d){c += d * NORM2(v);}
     pt proj(pt p) const {return p - perp(v) * side(p) / NORM(v);}

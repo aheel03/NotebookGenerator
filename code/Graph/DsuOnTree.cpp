@@ -18,8 +18,7 @@ void dsu(int u, int p, int keep) {
         if (v != p and v != hc[u]) {
             for (int i = tin[v]; i <= tout[v]; ++i) {
                 int w = node[i];
-                // get ans in case of ans is related to simple path or pair
-                }
+                // get ans in case of ans is related to simple path or pair}
             for (int i = tin[v]; i <= tout[v]; ++i) {
                 int w = node[i];
                 // Add contribution of node w
