@@ -87,19 +87,22 @@ struct segtree{
         return sum(l,r,0,0,size);}
 };
 int main () {
-    ios_base::sync_with_stdio(false);
-    cin.tie(0);
-    ll n,m;
-    segtree st;
-    cin>>n>>m;
-    st.init(n);
+    ll n,m;segtree st;
+    cin>>n>>m;st.init(n);
     vector<ll> arr(n);
-    for(int i=0;i<n;i++){
-        cin>>arr[i];}
+    for(int i=0;i<n;i++){cin>>arr[i];}
     st.build(arr);
     while(m--){
-        int i , v;
-        cin>>i>>v;
+        int i,v;cin>>i>>v;
         st.set(i,v);
         cout<<st.sums[0].seg<<'\n';}
     return 0;}
+// From Ohin:
+//first value greater than v, or lower_bound of prefix sum v, or kth number
+ll walk (ll v, int x, int lx, int rx){
+    if (res[x] < v) return -1;
+    if (lx == rx){
+        return lx;}
+    ll mid = (lx + rx) / 2;
+    if (res[2 * x + 1] < v) return walk(v - res[2 * x + 1], 2 * x + 2, mid + 1, rx);
+    else return walk(v, 2 * x + 1, lx, mid);}};
