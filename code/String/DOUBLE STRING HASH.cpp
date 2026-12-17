@@ -1,5 +1,4 @@
-// string hash template
-// call by
+// string hash template call by
 // prec(); in int main()
 // Hashing h(s);
 // pair<ll,ll> p=h.get_hash(l, r);(1 indexed)
