@@ -1,14 +1,26 @@
-template <class T> struct RMQ{
-    vector<vector<T>> jmp;
-    RMQ(const vector<T>&V):jmp(1,V){
-        // v has to be 1-indexed
-        ll n=V.size();
-        for(ll pw=1,k=1;pw*2<=n;pw*=2,++k) {
-            jmp.emplace_back(n-pw*2+1);
-            for(ll j=0;j<(ll)jmp[k].size();++j) {
-                jmp[k][j]=min(jmp[k-1][j],jmp[k-1][j+pw]);
-            }}}
-    // Queries the minimum in the inclusive range [a, b]
-    T query(ll a, ll b){
-        int dep=31-__builtin_clz(b-a+1);
-        return min(jmp[dep][a],jmp[dep][b-(1<<dep)+1]);}};
+// Sparse Table | 0/1-indexed (same as input) | Inclusive [l,r]
+// RMQ<ll> st(a); st.query(l,r);
+// combine must be associative & idempotent (min, max, gcd, AND, OR)
+// Does NOT support sum, XOR or product with overlapping queries.
+// Static array | Build & Space O(n log n), Query O(1)
+
+template<class T> struct RMQ{
+    vector<vector<T>> st;
+
+    T combine(const T &a,const T &b) const {
+        return min(a,b);}
+
+    RMQ(const vector<T> &a):st(1,a){
+        int n=a.size();
+        for(int k=1;(1<<k)<=n;k++){
+            st.emplace_back(n-(1<<k)+1);
+            for(int i=0;i<(int)st[k].size();i++)
+                st[k][i]=combine(st[k-1][i],st[k-1][i+(1<<(k-1))]);
+        }
+    }
+
+    T query(int l,int r) const {
+        int k=31-__builtin_clz(r-l+1);
+        return combine(st[k][l],st[k][r-(1<<k)+1]);
+    }
+};
