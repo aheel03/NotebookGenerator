@@ -1,6 +1,8 @@
-// Description: Number theory utilities for computing GCD/LCM pair counts.
-// Computes gp[i] = pairs with gcd=i, lp[i] = pairs with lcm=i.
-// Time: $O(N \log N)$
+// Create NumberTheory nt(N), then call nt.compute(n, a) with 1 <= a[i] <= n <= N.
+// cnt[d] counts values equal to d, cm[d] counts multiples, cd[d] counts divisors.
+// gp[d] / lp[d] count unordered index pairs with GCD / LCM exactly d, modulo MOD.
+// Results cover d = 1..n. Call clear(previous_n) before reusing.
+// O(a.size() + n log n) time, O(N) space.
 const int MOD = 1e9 + 7;
 struct NumberTheory {
     using ll = long long;
