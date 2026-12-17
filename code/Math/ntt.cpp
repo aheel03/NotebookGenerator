@@ -1,3 +1,7 @@
+// NTT convolution mod 998244353. Call mul(a, b) with nonempty vectors.
+// a[i] is the coefficient of x^i. Normalize inputs to [0, mod - 1].
+// Returns a.size() + b.size() - 1 coefficients, at most 2^23.
+// O(sz log sz) for padded size sz. Requires bigmod(base, exp, mod).
 const int mod = 998244353;
 const int root = 15311432;
 const int k = 1 << 23;
