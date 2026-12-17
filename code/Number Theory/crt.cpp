@@ -1,7 +1,3 @@
-#include <iostream>
-#include <vector>
-using namespace std;
-// Chinese Remainder Theorem
 int chineseRemainder(const vector<int>& num, const vector<int>& rem) {
     int prod = 1;
     for (int n : num) prod *= n;
