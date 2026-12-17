@@ -1,3 +1,6 @@
+// Directed Euler path from 1 to n. Input: n m, then m edges u v (1-indexed).
+// Call solve() once. Prints the vertex path using every edge once, or IMPOSSIBLE.
+// O(n + m) time. Reset globals before reusing.
 const int N = 200005;
 ll num, edges;
 vector<vector<ll>> adj(N);
