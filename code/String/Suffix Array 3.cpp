@@ -12,6 +12,23 @@
 // Distinct substrings = 1LL*n*(n+1)/2 - accumulate(A.lcp.begin(),A.lcp.end(),0LL)
 // Longest repeated substring length = *max_element(A.lcp.begin(),A.lcp.end())
 // Build: O(n log n) time & space. Supports arbitrary byte strings.
+// QUICK USAGE:
+// string s="banana";
+// SuffixArray A(s);
+
+// cout<<A.common(1,3)<<endl; // 3 ("ana")
+
+// auto [l,r]=A.range("ana");
+// cout<<r-l<<endl;           // 2 occurrences
+
+// for(int i=l;i<r;i++)
+//     cout<<A.sa[i]<<" ";    // 3 1
+
+// auto [x,y]=A.range(1,3);  // Same as searching "ana"
+// cout<<y-x<<endl;           // 2
+
+// auto [a,b]=A.range("xyz");
+// cout<<(a<b)<<endl;         // 0 (doesn't exist)
 struct SuffixArray {
     string s;
     int n;
