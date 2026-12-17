@@ -1,3 +1,15 @@
+// Binary XOR Trie | Non-negative integers < 2^31 | Duplicates allowed
+// Trie tr; tr.insert(x);
+// tr.get_max(x) = max(v^x), tr.get_min(x) = min(v^x) (non-empty trie)
+// Corresponding stored value = x ^ tr.get_max(x) (similarly for min)
+// tr.query(x,k) = #stored v with (v^x)<k
+// #(L <= (v^x) <= R) = query(x,R+1)-query(x,L) (avoid R+1 overflow)
+// Max XOR pair: query get_max(a[i]) before inserting a[i], seed with a[0]
+// Subarray XOR: insert(0), pre^=a[i], query(pre) BEFORE insert(pre)
+// Max subarray XOR: ans=max(ans,tr.get_max(pre))
+// #subarrays XOR<k: ans+=tr.query(pre,k) (use ll)
+// tr.del(tr.root); // Free entire trie, NOT individual deletion
+// Time O(B) per operation, Space O(nB), B=31
 struct Trie {
 static const int B = 31;
 struct node {
