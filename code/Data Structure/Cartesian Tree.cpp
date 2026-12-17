@@ -1,3 +1,20 @@
+// Cartesian Tree | 0-indexed | Max-Heap (< to > for Min-Heap)
+// Use for divide & conquer around max/min, subarray contribution, tree DP.
+// vll L,R,maxdepth(n); int root=buildCartesianTree(arr,L,R);
+// L[i],R[i] = children (-1 if absent), root = index of maximum
+// MaxDepthCalc(root,maxdepth,L,R); // Subtree height, leaf=1
+// dfs_lca(root,root,0,L,R); // Required before LCA (n>0)
+// get_lca(l,r) = index of leftmost maximum in [l,r]
+// Distance(u,v) = depth[u]+depth[v]-2*depth[get_lca(u,v)]
+// computeSize(root,L,R); // sz[i] = subtree size
+// computeBounds(root,0,n-1,L,R); // [range_l[i],range_r[i]] = dominance interval
+// #subarrays with i as leftmost maximum = 1LL*(i-range_l[i]+1)*(range_r[i]-i+1)
+// Sum of subarray maximums = sum(arr[i] * #subarrays above)
+// Largest histogram rectangle (Min-Heap) = max(arr[i]*sz[i])
+// timer=0; dfs_euler(root,L,R); // Subtree = [tin[i],tout[i]] (1-indexed)
+// u ancestor of v iff tin[u]<=tin[v] && tout[v]<=tout[u]
+// Build O(n), LCA preprocessing O(n log n), LCA query O(log n)
+// Beware: O(n) recursion depth on sorted arrays.
 ll buildCartesianTree(vll&arr,vll&L,vll&R) {
     ll n=arr.size();
     L.assign(n,-1);
