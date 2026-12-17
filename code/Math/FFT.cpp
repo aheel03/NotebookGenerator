@@ -1,3 +1,6 @@
+// FFT convolution. Call multiply(a, b) with nonempty coefficient vectors (a[i] is for x^i).
+// Result is padded to a power of two. Keep the first a.size() + b.size() - 1 terms.
+// O(k log k) time for padded size k. Large coefficients can cause rounding errors.
 const ll N = 3e5 + 9;
 const double PI = acos(-1);
 struct base{
