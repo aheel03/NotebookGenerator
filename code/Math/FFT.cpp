@@ -22,9 +22,9 @@ void fft(vector<base> &p, bool inv = 0){
         base t = w * p[j + l];
         p[j + l] = p[j] - t;
         p[j] = p[j] + t;}}}
-    if (inv
-        for (ll i = 0; i < n; ++i)
-            p[i].a /= n, p[i].b /= n;}
+    if (inv)
+    for (ll i = 0; i < n; ++i)
+        p[i].a /= n, p[i].b /= n;}
 vector<long long> multiply(vector<ll> &a, vector<ll> &b){
     ll n = a.size(), m = b.size(), t = n + m - 1, sz = 1;
     while (sz < t)sz <<= 1;
