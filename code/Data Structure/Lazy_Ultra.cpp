@@ -1,3 +1,16 @@
+// Lazy Segment Tree | 1-indexed | Inclusive ranges [l,r]
+// vector<ll> a(n+1); ST st; st.init(a);
+// st.set(l,r,x);   // Assign a[i] = x
+// st.add(l,r,x);   // Increment a[i] += x (negative x for subtraction)
+// st.roll(l,r);    // Restore original values at initialization (NOT undo last update)
+// st.query(l,r);   // Range sum
+// st.query(i,i);   // Current value at index i
+// st.set(i,i,x);   // Point assignment
+// st.roll(1,n);    // Reset entire array to original values
+// st.t[1] = Total sum O(1)
+// st.pre[r]-st.pre[l-1] = Original range sum O(1)
+// st.query(l,r)-(st.pre[r]-st.pre[l-1]) = Net change in range sum
+// Build O(n), Space O(n), All range operations O(log n)
 struct ST {
     // a has to be 1-indexed, so are the oper.
     // vector<ll> a(n+1,0ll);
