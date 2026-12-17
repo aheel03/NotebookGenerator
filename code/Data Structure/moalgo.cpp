@@ -1,9 +1,6 @@
 // vector<ll> a={1,2,1,3,2,4,5};
 // vector<pair<ll,ll>> q={
-//     {1,3},
-//     {2,5},
-//     {1,7},
-//     {4,6}};
+// {1,3},{2,5},{1,7},{4,6}};
 // MO mo; mo.build(a,q);
 // vector<ll> ans=mo.getresult();
 // for(ll x:ans) cout<<x<<" ";//2 3 5 3
