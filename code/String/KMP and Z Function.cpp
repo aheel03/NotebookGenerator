@@ -1,3 +1,8 @@
+// KMP(s) returns pi[i], the longest proper prefix of s[0..i] that is also its suffix.
+// z_function(s) returns z[i], the length of the match between s and s[i..] (z[0] = 0).
+// For pattern matching, run either on pattern + '#' + text (separator must be unique).
+// KMP reports match ends (pi[i] == pattern.size()), Z reports starts (z[i] == pattern.size()).
+// Both use O(n) time and space, where n = s.size().
 vector<ll> KMP(string&s){
     ll n=(ll)s.size();vector<ll> pi(n);
     for (int i=1;i<n;i++) {
