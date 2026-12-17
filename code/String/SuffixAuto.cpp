@@ -1,7 +1,3 @@
-#include <bits/stdc++.h>
-using namespace std;
-using ll = long long;
-
 // Suffix Automaton (SAM) | SuffixAutomaton A(s); | Positions 1-indexed
 // A.check_occur(t)              -> Does t occur in s?
 // A.num_of_occur(t)             -> Number of occurrences (overlaps included)
