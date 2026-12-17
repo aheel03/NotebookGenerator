@@ -1,3 +1,19 @@
+// vector<ll> a={1,2,1,3,2,4,5};
+// vector<pair<ll,ll>> q={
+//     {1,3},
+//     {2,5},
+//     {1,7},
+//     {4,6}};
+// MO mo; mo.build(a,q);
+// vector<ll> ans=mo.getresult();
+// for(ll x:ans) cout<<x<<" ";//2 3 5 3
+// Mo's Algorithm | Offline frequency queries | O((n+q)√n + q log q)
+// MO mo; mo.build(a,q); auto ans=mo.getresult(); // a: 0-based, q: 1-based [L,R]
+// Default: distinct count. Modify add/del; x = compressed value, cnt[x] = frequency.
+// Equal pairs: add: times+=cnt[x]++; del: times-=--cnt[x];
+// Freq>=K: add: if(++cnt[x]==K) times++; del: if(cnt[x]--==K) times--;
+// Freq==K: times-=cnt[x]==K; ++cnt[x]; times+=cnt[x]==K; (-- for del)
+// Sum(freq²): add: times+=2*(cnt[x]++)+1; del: times-=2*(--cnt[x])+1;
 struct MO{
     struct node{
         ll id, left, right;};
