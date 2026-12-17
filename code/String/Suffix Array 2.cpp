@@ -1,13 +1,20 @@
-// P[i][j] holds the ranking of the j-th suffix
-// after comparing the first 2^i characters
-// of that suffix
+// Suffix Array + LCP + Pattern Searching (0-indexed, lowercase)
+// auto sa = build_suffix_array(s); // sa[i] = start of i-th smallest suffix
+// auto lcp = build_lcp(sa, s.size()); // LCP of sa[i] and sa[i-1]
+// ll l = find_pattern_first_occurence(s, pat, sa);
+// ll r = find_pattern_last_occurence(s, pat, sa);
+// Matches at sa[l..r], count = r-l+1; absent if l > r
+// pattern_exists(s, pat, sa) returns true/false
+// SA: O(n log²n), LCP: O(n log n), Search: O(m log n)
+// Space: O(n log n), m = pattern length
 struct ranking{ll index;ll first;ll second;};
-ll P[20][1000000];
+ll P[21][1000000];
 bool comp(const ranking&a,const ranking&b) {
     if (a.first==b.first) return a.second<b.second;
     return a.first<b.first;}
 vector<ll> build_suffix_array(const string s) {
     const ll n=s.length();
+    if(n <= 1) return vector<ll>(n, 0);
     const ll lgn=ceil(log2(n));
     vector<ll> sa(n);
     vector<ranking> ranks(n);
