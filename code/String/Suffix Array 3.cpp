@@ -15,18 +15,13 @@
 // QUICK USAGE:
 // string s="banana";
 // SuffixArray A(s);
-
 // cout<<A.common(1,3)<<endl; // 3 ("ana")
-
 // auto [l,r]=A.range("ana");
 // cout<<r-l<<endl;           // 2 occurrences
-
 // for(int i=l;i<r;i++)
 //     cout<<A.sa[i]<<" ";    // 3 1
-
 // auto [x,y]=A.range(1,3);  // Same as searching "ana"
 // cout<<y-x<<endl;           // 2
-
 // auto [a,b]=A.range("xyz");
 // cout<<(a<b)<<endl;         // 0 (doesn't exist)
 struct SuffixArray {
@@ -34,40 +29,33 @@ struct SuffixArray {
     int n;
     vector<int> sa, rank, lcp;
     vector<vector<int>> st;
-
     SuffixArray(string t): s(move(t)), n(s.size()),
         sa(n+1), rank(n+1), lcp(n) {
-
         // Build SA: doubling + counting sort, sentinel at n
         int N=n+1, m=257;
         vector<int> p(N), r(N), cnt(max(N,m));
         for(int i=0;i<n;i++) rank[i]=(unsigned char)s[i]+1;
         iota(p.begin(),p.end(),0);
-
         for(int h=0;h<N;h=h?2*h:1){
             fill(cnt.begin(),cnt.begin()+m,0);
             for(int x:rank) cnt[x]++;
             partial_sum(cnt.begin(),cnt.begin()+m,cnt.begin());
             for(int i=N-1;i>=0;i--)
                 sa[--cnt[rank[p[i]]]]=p[i];
-
             // Assign new ranks
             m=1; r[sa[0]]=0;
             for(int i=1;i<N;i++){
                 int a=sa[i-1], b=sa[i];
                 m+=rank[a]!=rank[b] ||
                    rank[(a+h)%N]!=rank[(b+h)%N];
-                r[b]=m-1;
-            }
+                r[b]=m-1;}
             rank.swap(r);
             if(m==N) break;
             int d=h?2*h:1;
-            for(int i=0;i<N;i++) p[i]=(sa[i]+N-d)%N;
-        }
+            for(int i=0;i<N;i++) p[i]=(sa[i]+N-d)%N;}
         sa.erase(sa.begin()); // Remove sentinel
         rank.resize(n);
         for(int i=0;i<n;i++) rank[sa[i]]=i;
-
         // Kasai LCP: O(n)
         for(int i=0,k=0;i<n;i++){
             int a=rank[i];
@@ -75,9 +63,7 @@ struct SuffixArray {
             int j=sa[a+1];
             while(i+k<n && j+k<n && s[i+k]==s[j+k]) k++;
             lcp[a]=k;
-            if(k) k--;
-        }
-
+            if(k) k--;}
         // Sparse table for range minimum
         st.push_back(lcp);
         for(int h=1;2*h<=n;h*=2){
@@ -85,30 +71,22 @@ struct SuffixArray {
             auto &u=st.back();
             for(int i=0;i+2*h<=n;i++)
                 v[i]=min(u[i],u[i+h]);
-            st.push_back(move(v));
-        }
-    }
-
+            st.push_back(move(v));}}
     // LCP of suffixes starting at ORIGINAL positions i,j
     int common(int i,int j) const {
         if(i==j) return n-i;
         int a=rank[i], b=rank[j];
         if(a>b) swap(a,b);
         int k=31-__builtin_clz(b-a);
-        return min(st[k][a],st[k][b-(1<<k)]);
-    }
-
+        return min(st[k][a],st[k][b-(1<<k)]);}
     // Occurrences of s.substr(pos,len), 1 <= len <= n-pos
     pair<int,int> range(int pos,int len) const {
         int l=rank[pos], r=l;
         for(int k=(int)st.size()-1;k>=0;k--){
             int d=1<<k;
             if(l>=d && st[k][l-d]>=len) l-=d;
-            if(r+d<n && st[k][r]>=len) r+=d;
-        }
-        return {l,r+1};
-    }
-
+            if(r+d<n && st[k][r]>=len) r+=d;}
+        return {l,r+1};}
     // Occurrences of external pattern p
     pair<int,int> range(const string &p) const {
         auto bound=[&](int upper){
@@ -116,10 +94,8 @@ struct SuffixArray {
             while(l<r){
                 int m=(l+r)/2;
                 if(s.compare(sa[m],p.size(),p)<upper) l=m+1;
-                else r=m;
-            }
+                else r=m;}
             return l;
         };
-        return {bound(0),bound(1)};
-    }
+        return {bound(0),bound(1)};}
 };
