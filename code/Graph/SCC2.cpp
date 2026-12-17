@@ -1,4 +1,9 @@
-// Description: 1-indexed nodes.
+// Kosaraju SCC | O(V + E) | nodes 0..num-1 (subtract 1 from 1-based input).
+// Reset adj, reverseadj, and allscc to num empty lists, visited and ans
+// to num zeros, and clear visitorder before use.
+// Edge u -> v: adj[u].push_back(v), reverseadj[v].push_back(u).
+// kosaraju() prints the SCC count, node IDs by component, and SCC members.
+// ans[u] = component ID (1-based), allscc[id - 1] = nodes in component id.
 ll num, edges;
 vector<vector<ll>> adj, reverseadj;
 vector<ll>visited,visitorder,ans;
