@@ -1,4 +1,8 @@
-// LCS of s1, s2 without vr as a substring
+// Finds LCS of s1 and s2 excluding vr as a substring (lowercase).
+// Usage: compute_automaton(vr); memset(dp, -1, sizeof dp);
+// mx = func(0, 0, 0); // LCS length
+// print(0, 0, 0);    // Prints one valid LCS, modifies mx
+// Time & Space: O(|s1| * |s2| * |vr|)
 vector<int> prefix_function(string &s) {
     int n = (int)s.size();
     vector<int> pi(n, 0);
@@ -32,9 +36,9 @@ int mx;
 void print(int i, int j, int k){
     if(mx == 0) return;
     if(s1[i] == s2[j]){
-        if(func(i + 1, j + 1, aut[k][s1[i] - 'A']) == mx - 1){
+        if(func(i + 1, j + 1, aut[k][s1[i] - 'a']) == mx - 1){
             cout << s1[i];
             mx--;
-            print(i + 1, j + 1, aut[k][s1[i] - 'a']);}}
+            print(i + 1, j + 1, aut[k][s1[i] - 'a']);return;}}
     if(func(i + 1, j, k) == mx) print(i + 1, j , k);
     else print(i, j + 1, k);}
