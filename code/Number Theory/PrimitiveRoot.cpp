@@ -1,5 +1,3 @@
-// Author: Cp algorithm
-// Description: Primitive root of a prime number.
 // Time: O(sqrt(n) * log(n))
 int generator (int p) {
     vector<int> fact;
@@ -13,5 +11,4 @@ int generator (int p) {
         bool ok = true;
         for (size_t i=0; i<fact.size() && ok; ++i)
             ok &= powmod (res, phi / fact[i], p) != 1;
-        if (ok)  return res;}
-    return -1;}
+        if (ok)  return res;}return -1;}
