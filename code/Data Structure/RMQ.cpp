@@ -3,7 +3,7 @@
 // combine must be associative & idempotent (min, max, gcd, AND, OR)
 // Does NOT support sum, XOR or product with overlapping queries.
 // Static array | Build & Space O(n log n), Query O(1)
-
+// for index: a[i]={arr[i],i};
 template<class T> struct RMQ{
     vector<vector<T>> st;
 
