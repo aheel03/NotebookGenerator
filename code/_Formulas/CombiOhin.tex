@@ -10,16 +10,6 @@ D_n = (n - 1)(D_{n-1} + D_{n-2})
 D_n = n! - \binom{n}{1}(n - 1)! + \binom{n}{2}(n - 2)! - \dots + (-1)^n \binom{n}{n} 0!
 \]
 
-\textbf{ $n$ length derangement with exactly $k$ excedents}
-\[
-dp[n][k] = (n - 1) * dp[n - 2][k - 1] + (n - k) * dp[n - 1][k - 1] + k * dp[n - 1][k]
-\]
-
-\textbf{Eulerian numbers recurrence:} n-length permutation with exactly k-excedents
-\[
-A(n, k) = (k + 1)A(n - 1, k) + (n - k)A(n - 1, k - 1)
-\]
-
 \section*{Stirling Number + Stars and Bars}
 
 \textbf{$n$-distinct objects into $k$ non-empty sets.}
@@ -48,12 +38,7 @@ $n$ identical objects and $k$ distinct bins ($n$ stars and $k-1$ bars)
 f[t][s] = \sum_{i=0}^{s} f[t - 1][s - i] \cdot dp[i]
 \]
 
-\section*{Convex Hull Trick / Li Chao Tree}
 
-\textbf{CHT/Li Chao Tree eqn, mixed $\rightarrow$ slope, only $j \rightarrow$ intercept, constant $\rightarrow$ only $i$}
-\[
-Cost = \underbrace{(cost_j \cdot x_i)}_{\text{Mixed}} + \underbrace{(dp_j - cost_j \cdot x_j)}_{\text{Only } j} + \underbrace{toll_i}_{\text{Only } i}
-\]
 
 \section*{Catalan Numbers / Dyck Path}
 
